@@ -1,3 +1,41 @@
+function copyNodes(text) {
+  return text.split(/(\*[^*\n]+\*|\n)/).map(part => {
+    if (part === "\n") return document.createElement("br");
+    if (!part.startsWith("*") || !part.endsWith("*") || part.length < 3) {
+      return document.createTextNode(part);
+    }
+
+    const emphasis = document.createElement("em");
+    emphasis.textContent = part.slice(1, -1);
+    return emphasis;
+  });
+}
+
+const editableCopy = typeof portfolioContent === "undefined" ? {} : portfolioContent;
+document.querySelectorAll("[data-copy]").forEach(element => {
+  const value = element.dataset.copy.split(".").reduce((section, key) => section?.[key], editableCopy);
+
+  if (typeof value === "string") {
+    element.replaceChildren(...copyNodes(value));
+  }
+
+  if (Array.isArray(value)) {
+    const itemTag = element.tagName === "UL" ? "li" : "p";
+    const items = value.map(entry => {
+      const item = document.createElement(itemTag);
+      if (typeof entry === "string") {
+        item.append(...copyNodes(entry));
+      } else {
+        const label = document.createElement("b");
+        label.textContent = entry.label;
+        item.append(label, " ", ...copyNodes(entry.text));
+      }
+      return item;
+    });
+    element.replaceChildren(...items);
+  }
+});
+
 const showreel = document.querySelector(".hero-reel");
 showreel.addEventListener("click", event => {
   if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
