@@ -17,143 +17,118 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
-  <nav class="navbar">
-    <ul>
-      <li><a href="#about-me">About Me</a></li>
-      <li><a href="#projects">My Projects</a></li>
-    </ul>
+  <nav class="navbar" id="top" aria-label="Main navigation">
+    <div class="site-width nav-inner">
+      <a class="site-name" href="#top">Lewis Broad</a>
+      <ul>
+        <li><a href="#about-me" aria-current="location">About</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#projects">Downloads</a></li>
+      </ul>
+    </div>
   </nav>
-  <header>
-    <h1>Lewis Andrew Broad<br></h1>
-    <h3>BSc(Hons) Computer Games Development, 1st</h3>
-    <iframe class="header-video" 
-      src="https://www.youtube.com/embed/WHjdcN3fpZ4?autoplay=1&mute=1&controls=0&loop=1&playlist=WHjdcN3fpZ4" 
-      frameborder="0" 
-      allow="autoplay; encrypted-media; picture-in-picture" 
-      allowfullscreen>
-    </iframe>
+  <header class="site-header">
+    <div class="site-width hero">
+      <div class="hero-copy">
+        <h1>Lewis Andrew Broad</h1>
+        <p>Games development, quality assurance and production support</p>
+        <a class="primary-link" href="#portfolio">Explore my portfolio <span aria-hidden="true">↓</span></a>
+      </div>
+      <a class="hero-reel" href="https://www.youtube.com/watch?v=WHjdcN3fpZ4"
+        data-embed="https://www.youtube.com/embed/WHjdcN3fpZ4?autoplay=1&amp;mute=1">
+        <img src="Assets/images/1744637992075.jpg" alt="">
+        <span class="hero-reel-label"><span aria-hidden="true">▶</span> Play showreel</span>
+      </a>
+    </div>
   </header>
 
-  <div class="container">
-      <!-- Tab Buttons -->
-  <div class="tab-buttons">
-    <button class="tab-btn active" data-tab ="About Me">About</button> 
-    <button class="tab-btn" data-tab="Unreal">Unreal</button>
-    <button class="tab-btn" data-tab="Unity">Unity</button>
-    <button class="tab-btn" data-tab="other">Other</button>
-  </div>
-    <!-- Tab Content -->
-       <!-- Tab Content -->
-  <div class="tab-content">
-    <!-- Unreal Projects -->
-    <div class="tab-panel" id="About Me">
-          <!-- About Me Section (Optional) -->
-    <section id="about-me" class="about-me">
-      <h2>About Me</h2>
-      <p> <ul style="list-style-type:disc">
-        <li style="padding-bottom: 5px;">I received a First-Class Bsc(Hons) degree in Computer Games Development from Buckinghamshire New Univerisity and have a passion for gameplay programming. </li>
-        <li style="padding-bottom: 5px;">One of my all time favourite games is Quantum Break in which the story had fantastic time travel elements and an even more enticing story </li>
-        <li style="padding-bottom: 5px;">Outside of video games, I really enjoy reading the Fantastic Four comics, as well as watching football and professional wrestling</li>
-      </p>
-    </ul>
-      <a href="https://www.linkedin.com/in/LewisBroad" target="_blank" rel="noopener noreferrer">
-        <img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" class="no-modal" alt="LinkedIn" width="30" height="30">
-    </a>
-    <a href="https://app.cghero.com/account/LewisBroad" target="_blank" rel="noopener noreferrer">
-        <img src="Assets/images/CDHero.png" class="no-modal" alt="cghero" width="30" height="30">
-    </a>
-    </section>
-
-    <Section class = "My-Studies">
-    <h2>My Studies</h2>
-    <p> 
-      I am a First-Class Bsc(Hons) Computer Games Development graduate from Buckinghamshire New University.  <br> This portfolio goes through projects I have created for my studies, as well as some personal projects I am proud about.
-    </p>
-    </Section>
-    
-
-    <!-- Passion Section -->
-    <section class="passion">
-      <h2>My Passion</h2>
-      <p>I am deeply passionate about creating unique experiences for players.
-        I have worked on a few different variants of games during my studies. in different areas of development such as level design, character design, programming and animation. Out of all these, personally see myself drawn towards being a gameplay or level designer. Bringing ideas to life inside of a video game.</p>
-    </section>
-
-    <!-- Skills Section -->
-    <section class="skills">
-      <h2>My Skills</h2>
-      <div class="skills-table-wrapper">
-        <table class="skills-table">
-          <thead>
-            <tr>
-              <th>Language</th>
-              <th>Engine/Framework</th>
-              <th>Tools</th>
-              <th>Field</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>C++</td>
-              <td>Unreal Engine 5</td>
-              <td>Visual Studio, Blueprints</td>
-              <td>Game Programming, Level Design, Animation</td>
-            </tr>
-            <tr>
-              <td>C#</td>
-              <td>Unity</td>
-              <td>Visual Studio</td>
-              <td>Game Programming/ AI/ Level Design</td>
-            </tr>
-            <tr>
-              <td>HTML5 & CSS</td>
-              <td></td>
-              <td>Github</td>
-              <td>Web Development</td>
-            </tr>
-            <tr>
-              <td></td>
-              <td></td>
-              <td>3ds Max, Maya</td>
-              <td>3D modeling, Rigging, Animation</td>
-            </tr>
-            <tr>
-              <td></td>
-              <td></td>
-              <td></td>
-              <td>Solo & Team Projects</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class = "gallery">
-        <div>
-          <img class = "programs no-modal" src="Assets/images/Unreal_Engine_Logo.svg.png" alt = "Unnreal"> 
-        </div>
-        <div>
-          <img class = "programs no-modal" src="Assets/images/d4a3b6dcfda56c503686bb671adf9f25.png" alt = "Unity"> 
-        </div>
-        <div>
-          <img class = "programs no-modal" src="Assets/images/3ds-max-logo-9B624BE04F-seeklogo.com (1).png" alt = "3ds max"> 
-        </div>
-        <div>
-          <img class = "programs no-modal" src="Assets/images/autodesk-maya-logo-F485ED50BF-seeklogo.com (1).png" alt = "Maya"> 
-        </div>
-        <div>
-          <img class = "programs no-modal" src="Assets/images/512px-Visual_Studio_Icon_2019.svg.png" alt = "Visual Studio"> 
-        </div>
-
+  <main class="site-width container">
+    <section id="about-me" aria-label="About">
+      <div class="profile">
+        <section class="about-me">
+          <h2>About me</h2>
+          <p>I graduated from Buckinghamshire New University with a First-Class BSc (Hons) in Computer Games Development. My portfolio brings together professional, university and personal projects.</p>
+          <p>I’m most interested in gameplay programming and level design. During my studies, I also worked on character design and animation, both independently and in teams.</p>
+          <p>One of my favourite games is <em>Quantum Break</em> for the way it uses time travel in its story. I also enjoy reading <em>Fantastic Four</em> comics and watching football and professional wrestling.</p>
+          <div class="profile-links">
+            <a href="https://www.linkedin.com/in/LewisBroad" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+            <a href="https://app.cghero.com/account/LewisBroad" target="_blank" rel="noopener noreferrer">CGHero <span aria-hidden="true">↗</span></a>
+          </div>
+        </section>
+        <section class="skills">
+          <h2>Skills &amp; tools</h2>
+          <dl>
+            <div>
+              <dt>Unreal Engine 5</dt>
+              <dd>C++, Blueprints, gameplay programming, level design and animation</dd>
+            </div>
+            <div>
+              <dt>Unity</dt>
+              <dd>C#, gameplay programming, AI and level design</dd>
+            </div>
+            <div>
+              <dt>3D production</dt>
+              <dd>Maya and 3ds Max for modelling, rigging and animation</dd>
+            </div>
+            <div>
+              <dt>Development tools</dt>
+              <dd>Visual Studio, GitHub, HTML5 and CSS</dd>
+            </div>
+          </dl>
+        </section>
       </div>
     </section>
+    <section id="portfolio" aria-label="Portfolio" hidden>
+      <div class="tab-buttons">
+        <button class="tab-btn active" data-tab="professional-work" aria-pressed="true">Professional Work</button>
+        <button class="tab-btn" data-tab="Unreal" aria-pressed="false">Unreal</button>
+        <button class="tab-btn" data-tab="Unity" aria-pressed="false">Unity</button>
+        <button class="tab-btn" data-tab="other" aria-pressed="false">Other</button>
+      </div>
+      <div class="tab-content">
+    <div class="tab-panel" id="professional-work">
+      <article class="work-project" aria-labelledby="deathground-title">
+        <img class="work-project-artwork no-modal"
+          src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1200770/ab1101f4d933f3fa6a15439a217b7f24edfb43ac/header.jpg?t=1796741483"
+          alt="Deathground key art showing a dinosaur and a red claw mark" width="460" height="215"
+          loading="lazy" decoding="async">
+        <div class="work-project-overview">
+          <p class="work-project-meta">Jaw Drop Games &middot; 2025 Early Access</p>
+          <div class="work-project-heading">
+            <h2 id="deathground-title">Deathground</h2>
+            <a href="https://store.steampowered.com/app/1200770/Deathground/" class="work-project-link"
+              aria-label="View Deathground on Steam">
+              <img class="no-modal" src="https://store.fastly.steamstatic.com/public/shared/images/header/logo_steam.svg"
+                alt="" width="79" height="24">
+            </a>
+          </div>
+          <p class="work-project-role">Quality Assurance and Production Support</p>
+          <p>A co-op survival horror game where players work together to evade dinosaurs and complete missions.</p>
+        </div>
+        <section class="work-project-contributions" aria-labelledby="deathground-contributions">
+          <h3 id="deathground-contributions">My contributions</h3>
+          <h4>Quality Assurance</h4>
+          <ul>
+            <li>Tested changesets across branches, both in-engine and in builds, before they were merged.</li>
+            <li>Identified and reported in-game bugs and investigated their causes.</li>
+            <li>Fixed animation and gameplay issues where I could.</li>
+          </ul>
+          <h4>Production Support</h4>
+          <ul>
+            <li>Used Jira to assign tasks, keep them up to date and link related work.</li>
+            <li>Monitored task timelines.</li>
+            <li>Used Slack to communicate fixes and progress updates across departments.</li>
+          </ul>
+        </section>
+      </article>
     </div>
     <!-- Unreal Projects -->
     <div class="tab-panel" id="Unreal" style="display: none;">
-      <h3>Unreal Engine Projects</h3>
+      <h2 class="panel-title">Unreal Engine projects</h2>
       <section id= "dissertation-project" class="dissertation-project">
   <h2>Dissertation Project: Divided</h2>
   <p>
@@ -167,7 +142,7 @@
   </ul>
 
   <div class="carousel-wrapper">
-    <button class="carousel-btn left">&#10094;</button>
+    <button class="carousel-btn left" aria-label="Previous screenshots">&#10094;</button>
 
     <div class="carousel-track">
       <a href="#" class="clickable-image">
@@ -191,7 +166,7 @@
       </a>
     </div>
 
-  <button class="carousel-btn right">&#10095;</button>
+  <button class="carousel-btn right" aria-label="Next screenshots">&#10095;</button>
 </div>
 
 <div class="video-tabs">
@@ -233,7 +208,7 @@
     <div class="video-panel" id="video3">
             <div class="video-flex">
         <div class="video" data-src="https://www.youtube.com/embed/GpwNO42NDgM?autoplay=1&mute=1&controls=0&loop=1&playlist=GpwNO42NDgM"> 
-          <img src="https://img.youtube.com/vi/NEW_VIDEO_ID/hqdefault.jpg" class="no-modal" alt="Second Coop Game Video">
+          <img src="https://img.youtube.com/vi/GpwNO42NDgM/hqdefault.jpg" class="no-modal" alt="Teleportation prototype">
       </div>
       <div class="video-description">
       <p>Here I demonstrate the first prototype for the teleporter character. The way this is used is that the player presses a button to activate a teleporting state and can see visually where they are teleporting to. 
@@ -265,12 +240,6 @@
 
 
 
-  <div id="myModal" class="modal">
-    <span class="close">&times;</span>
-    <img class="modal-content" id="img01">
-    <span class="prev" id="prev">&lt;</span>
-  <span class="next" id="next">&gt;</span> 
-  </div>
 </section>
 <section class="project-showcase">
         <div class="text">
@@ -283,6 +252,7 @@
         <div class="video-wrapper">
           <div class="video" data-src="https://www.youtube.com/embed/tJhYNbTKX9s?autoplay=1&mute=1&controls=0&loop=1&playlist=tJhYNbTKX9s">
             <img src="https://img.youtube.com/vi/tJhYNbTKX9s/hqdefault.jpg" class="no-modal" alt="Fight Lab Video">
+          </div>
         </div>
       </section>
         <section class="project-showcase">
@@ -297,14 +267,15 @@
         </div>
         <div class="video-wrapper">
           <div class = "video" data-src="https://www.youtube.com/embed/qT9Ug3yvUx4?autoplay=1&mute=1&controls=0&loop=1&playlist=qT9Ug3yvUx4">
-            <img src="https://img.youtube.com/vi/qT9Ug3yvUx4/hqdefault.jpg" class="no-modal" alt="Game Jam">
+            <img src="https://img.youtube.com/vi/qT9Ug3yvUx4/hqdefault.jpg" class="no-modal" alt="Unreal Engine animation">
+          </div>
         </div>
       </section>
     </div>
 
     <!-- Unity Projects -->
     <div class="tab-panel" id="Unity" style="display: none;">
-      <h3>Unity Projects</h3>
+      <h2 class="panel-title">Unity projects</h2>
       <section id= "current-project" class="current-project">
   <h2>Unity Engine Roguelike</h2>
   <p>
@@ -328,12 +299,6 @@
   </div>
 
 
-  <div id="myModal" class="modal">
-    <span class="close">&times;</span>
-    <img class="modal-content" id="img01">
-    <span class="prev" id="prev">&lt;</span>
-  <span class="next" id="next">&gt;</span> 
-  </div>
 </section>
 <!-- Project Showcase Section -->
       <section class="project-showcase">
@@ -345,14 +310,12 @@
             It was a racing game. We were graded on the overall level design and not just the coding elements of the level. 
             We were encouraged to use the asset store using assets that fit our overall theme.  I created a race track in the country with a lake, forest and mountains. 
             I enjoyed decorating the map with models such as the hot air balloons, fan stands, emergency vehicles and a penguin.</p>
-           
-
-          </p>
         </div>
         <div class="video-wrapper">
           <div class="video" data-src="https://www.youtube.com/embed/Pp1vs8c64cY?autoplay=1&mute=1&controls=0&loop=1&playlist=Pp1vs8c64cY">
             <img src="https://img.youtube.com/vi/Pp1vs8c64cY/hqdefault.jpg" class="no-modal" alt="Funky Ride Project Video">
           </div>
+        </div>
       </section>
   
       
@@ -372,10 +335,7 @@
           <div class="video" data-src="https://www.youtube.com/embed/H8u_22RNVto?autoplay=1&mute=1&controls=0&loop=1&playlist=H8u_22RNVto">
             <img src="https://img.youtube.com/vi/H8u_22RNVto/hqdefault.jpg" class="no-modal" alt="Baldy vs Zombie2 Project Video">
           </div>
-      </section>
-
-      
-
+        </div>
       </section>
       <section class="project-showcase">
         <div class="text">
@@ -392,6 +352,7 @@
         <div class = "video" data-src="https://www.youtube.com/embed/Z0flcjagu8Y?autoplay=1&mute=1&controls=0&loop=1&playlist=Z0flcjagu8Y">
           <img src="https://img.youtube.com/vi/Z0flcjagu8Y/hqdefault.jpg" class="no-modal" alt="Game Jam">
         </div>
+        </div>
       </section>
 <section class="project-showcase">
         <div class="text">
@@ -399,11 +360,13 @@
             <img src="https://github.com/fluidicon.png" class="no-modal" alt="Github" width="30" height="30">
           </a></h2>
           <p>I created 4 shaders for my shaders module. We were taught different shaders and here is what I made for my assignment:</p>
+          <ul>
             <li>A good idea I had was to combine the cube map and the mirror shader I learned a tweak them a little. 
             I added a code that detected if the player was near enough so you could see a different cube map such as if you were looking through a window and I had the "Mirror" there to just reflect the player position in the texture.</li>
             <li>I made a wave shader that moved along a wave frequency with an animated texture on top to simulate the ocean. </li>
             <li>I created a rusting texture that would change the roughness and glossiness of a texture over time.</li>
             <li>Lastly I created a dissolving texture that took a bump map and dissolved the model according to the difference.</li>
+          </ul>
 
         </div>
         <div class="gallery">
@@ -429,7 +392,7 @@
 
     <!-- Other Projects -->
     <div class="tab-panel" id="other" style="display: none;">
-      <h3>Other Work</h3>
+      <h2 class="panel-title">Other work</h2>
       
       <section class="project-showcase">
         <div class="text">
@@ -438,13 +401,8 @@
             This game is an adventure game with character classes that set the characters initial stats. For example the Knight class has High armour and HP but lower attack damage, whereas the rogue class is the opposite to this.
             The game has the player wondering around and has a random encounter chance with there currently being 2 encounters. These being an enemy will spawn from either a tank enemy or a damage enemy (I called them a magic tree and a goblin.) 
             And a magic gnome that will buff the player or laugh and leave. This project was ultimately a skills test for my knowledge in C++ and I utilised multiple methods such as exception handling, memory management, winsock, and overloading.
-            This project I did get carried away with because I was enjoying adding more content to the game but I had to remove some features as we were limited to a 10 class limit.
-        </div>
-        <div class="video-wrapper gallery">
-        <div class = "image" alt="C++ Project">
-          <a href="https://github.com/LewisBroad/TextBasedGame" target="_blank">
-            <img src="https://github.com/fluidicon.png" class="no-modal" alt="C++ Project">
-          </a>
+            This project I did get carried away with because I was enjoying adding more content to the game but I had to remove some features as we were limited to a 10 class limit.</p>
+          <a class="project-link" href="https://github.com/LewisBroad/TextBasedGame" target="_blank" rel="noopener noreferrer">View source on GitHub <span aria-hidden="true">↗</span></a>
         </div>
       </section>
 
@@ -476,69 +434,37 @@
 
       </section>
     </div>
-  </div>
-</section>
-
-
-
-<!-- Current Project Section -->
-
-
-
-<!-- Current Project Section -->
-
-
-
-
-
-
-    <section id= "projects" class="Projects">
-      <h2>Downloadable Projects</h2>
-      <div class="gallery">
-
-        <div>
-          <a href="https://landturtle.itch.io/funky-ride" target="_blank">
-            <img class="first-image no-modal " src="Assets/images/5UNUpv.png" alt="Project 1 - Funky Ride">
-          </a>
-        </div>
-        
-
-        <div class="other-images">
-          <a href="https://landturtle.itch.io/baldy2" target="_blank">
-            <img src="Assets/images/6mgsEx.jpg" class="no-modal" alt="Project 2 - Baldy vs Zombie2">
-          </a>
-        </div>
-
-        <div class="other-images">
-          <a href="https://plainhades.itch.io/basically-naked" target="_blank">
-            <img src="Assets/images/wj+H7L.png" class="no-modal" alt="Project 3 - Basically Naked">
-          </a>
-        </div>
-
-        <!--<div class="other-images">
-          <img src="Assets/images/Sequence 01.gif" class="no-modal" alt="Project 4 - Fight Lab">
-        </div> -->
       </div>
     </section>
-
-    <!-- Video Section -->
-     <!-- <section class="video-section">
-      <h2>My Videos</h2>
-      <div class="video">
-        <iframe src="https://www.youtube.com/embed/WHjdcN3fpZ4?autoplay=1&mute=1&controls=0&loop=1" title="Video 1" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    <section id="projects" class="downloads" hidden>
+      <h2>Downloadable projects</h2>
+      <div class="download-grid">
+        <a href="https://landturtle.itch.io/funky-ride" target="_blank" rel="noopener noreferrer">
+          <img class="no-modal" src="Assets/images/5UNUpv.png" alt="" loading="lazy">
+          <span>Funky Ride <span aria-hidden="true">↗</span></span>
+        </a>
+        <a href="https://landturtle.itch.io/baldy2" target="_blank" rel="noopener noreferrer">
+          <img class="no-modal" src="Assets/images/6mgsEx.jpg" alt="" loading="lazy">
+          <span>Baldy vs Zombie² <span aria-hidden="true">↗</span></span>
+        </a>
+        <a href="https://plainhades.itch.io/basically-naked" target="_blank" rel="noopener noreferrer">
+          <img class="no-modal" src="Assets/images/wj+H7L.png" alt="" loading="lazy">
+          <span>Basically Naked <span aria-hidden="true">↗</span></span>
+        </a>
       </div>
-    </section> 
+    </section>
+  </main>
 
-    -->
-
-      
-
-
-
+  <div id="myModal" class="modal" aria-label="Project screenshot">
+    <button class="close" aria-label="Close screenshot">&times;</button>
+    <button class="prev" id="prev" aria-label="Previous screenshot">&#10094;</button>
+    <img class="modal-content no-modal" id="img01" alt="">
+    <button class="next" id="next" aria-label="Next screenshot">&#10095;</button>
   </div>
 
-  <footer>
+  <footer class="site-width site-footer">
     <p>&copy; 2024 Lewis Andrew Broad. All rights reserved.</p>
+    <a href="#top" data-back-to-top>Back to top <span aria-hidden="true">↑</span></a>
   </footer>
   <script src="script.js"></script>
 </body>

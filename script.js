@@ -1,3 +1,17 @@
+const showreel = document.querySelector(".hero-reel");
+showreel.addEventListener("click", event => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+
+  event.preventDefault();
+  const iframe = document.createElement("iframe");
+  iframe.className = "header-video";
+  iframe.src = showreel.dataset.embed;
+  iframe.title = "Lewis Andrew Broad's portfolio showreel";
+  iframe.allow = "autoplay; encrypted-media; picture-in-picture";
+  iframe.allowFullscreen = true;
+  showreel.replaceWith(iframe);
+  iframe.focus();
+});
 
 const observer = new IntersectionObserver((entries, observer) => {
   entries.forEach(entry => {
@@ -5,6 +19,7 @@ const observer = new IntersectionObserver((entries, observer) => {
       const videoWrapper = entry.target;
       const iframe = document.createElement('iframe');
       iframe.src = videoWrapper.getAttribute('data-src');
+      iframe.title = videoWrapper.querySelector('img')?.alt || 'Project video';
       iframe.width = '100%';
       iframe.height = '400';
       iframe.frameBorder = '0';
@@ -46,6 +61,7 @@ function openModal(index) {
 currentIndex = index;
 modal.style.display = "flex";
 modalImg.src = imageArray[currentIndex].src;
+modalImg.alt = imageArray[currentIndex].alt;
 
 imageArray[currentIndex].classList.add("no-hover");
 document.body.classList.add("modal-open"); // ✅ add this
@@ -118,8 +134,8 @@ const clickableLinks = document.querySelectorAll('.clickable-image');
 // Add event listener to prevent default link navigation
 clickableLinks.forEach(link => {
 link.addEventListener('click', function(event) {
-event.preventDefault(); // Prevent the page from navigating
-console.log('Image clicked!'); // Or add any other custom behavior here
+  event.preventDefault();
+  if (event.target === link) link.querySelector('img').click();
 });
 });
 
@@ -164,13 +180,16 @@ document.addEventListener('mouseleave', stopScrolling);
     // scrollContainer.scrollLeft = scrollContainer.scrollWidth;
   //}
 //});
-document.querySelectorAll(".tab-btn").forEach(button => {
+const portfolioTabs = document.querySelectorAll(".tab-btn");
+portfolioTabs.forEach(button => {
   button.addEventListener("click", () => {
     const tab = button.dataset.tab;
 
-    // Remove active class from all buttons
-    document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.remove("active"));
-    button.classList.add("active");
+    portfolioTabs.forEach(tabButton => {
+      const isActive = tabButton === button;
+      tabButton.classList.toggle("active", isActive);
+      tabButton.setAttribute("aria-pressed", String(isActive));
+    });
 
     // Hide all tab panels
     document.querySelectorAll(".tab-panel").forEach(panel => panel.style.display = "none");
@@ -179,6 +198,43 @@ document.querySelectorAll(".tab-btn").forEach(button => {
     document.getElementById(tab).style.display = "block";
   });
 });
+
+const pageLinks = Array.from(document.querySelectorAll(".navbar li a"));
+const pages = pageLinks.map(link => document.getElementById(link.hash.slice(1)));
+const homePage = pages[0];
+const siteHeader = document.querySelector(".site-header");
+
+function showPageFromHash() {
+  const linkedPage = pages.find(page => location.hash === `#${page.id}`);
+  const activePage = linkedPage || homePage;
+
+  pages.forEach((page, index) => {
+    const isActive = page === activePage;
+    page.hidden = !isActive;
+
+    if (isActive) {
+      pageLinks[index].setAttribute("aria-current", "location");
+    } else {
+      pageLinks[index].removeAttribute("aria-current");
+    }
+  });
+
+  siteHeader.hidden = activePage !== homePage;
+  if (linkedPage === homePage) {
+    homePage.scrollIntoView();
+  } else {
+    window.scrollTo(0, 0);
+  }
+}
+
+window.addEventListener("hashchange", showPageFromHash);
+showPageFromHash();
+
+document.querySelector("[data-back-to-top]").addEventListener("click", event => {
+  event.preventDefault();
+  window.scrollTo(0, 0);
+});
+
 document.querySelectorAll(".video-tab-btn").forEach(button => {
   button.addEventListener("click", () => {
     const videoId = button.dataset.video;
@@ -206,6 +262,7 @@ document.querySelectorAll(".video-tab-btn").forEach(button => {
     if (videoDiv) {
       const iframe = document.createElement("iframe");
       iframe.src = videoDiv.dataset.src;
+      iframe.title = button.textContent.trim();
       iframe.width = "100%";
       iframe.height = "400";
       iframe.frameBorder = "0";
