@@ -112,11 +112,26 @@ img {
   line-height: 1.02;
 }
 
-.hero-copy p {
+.hero-qualification {
+  margin-top: 20px;
+  padding-inline-start: 14px;
+  border-inline-start: 3px solid #9ccaff;
+}
+
+.hero-degree {
+  font: 600 clamp(1.15rem, 2.1vw, 1.5rem)/1.35 "Poppins", system-ui, sans-serif;
+  text-wrap: balance;
+}
+
+.hero-university {
+  margin-top: 5px;
+  color: #b8d7fa;
+}
+
+.hero-specialty {
   max-width: 34ch;
-  margin-block: 20px 26px;
+  margin-block: 16px 22px;
   color: #dae7f6;
-  font-size: clamp(1rem, 2vw, 1.25rem);
 }
 
 .primary-link,
